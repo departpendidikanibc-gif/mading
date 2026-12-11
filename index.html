@@ -112,6 +112,11 @@ nav a{padding:13px 20px}
 header .top{top:16px}
 @media(max-width:900px){.brand{padding-right:16px}}
 @media(max-width:720px){.l1{height:48px}.l3{padding-left:12px;gap:12px}.l3 img{height:40px}.ttl h1{font-size:1.4rem}}
+
+html,body{overflow-x:hidden}dialog{overflow:auto}
+.acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--iv2);border-radius:10px;margin:8px 0;background:#fffdf6}
+.acc .nm{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){main{padding:18px 12px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{padding:14px}.tabs button{padding:7px 12px;font-size:.9rem}.row input,.row select{flex:1 1 100%}.dl{padding:14px;gap:12px}h2{font-size:1.5rem}.card .m{padding:8px 10px}.card b{font-size:.92rem}}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
@@ -136,12 +141,12 @@ function fmt(ts){if(!ts)return["",""];const d=new Date(ts);let m="",h="";try{m=d
 try{h=new Intl.DateTimeFormat("id-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d).replace(/\s*(H|AH)$/,"")}catch{}return[h,m]}
 function badge(ok){$("#sync").textContent=ok?"Terhubung ke Google Drive & Sheets":"Tidak terhubung ke server"}
 async function call(action,data={}){try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data,token:S.me&&S.me.token})});const j=await r.json();badge(true);
-if(j.error==="auth"&&S.me){S.me=null;sessionStorage.removeItem("me");alert("Sesi berakhir. Silakan masuk lagi.");render()}return j}catch{badge(false);return{error:"Tidak dapat terhubung ke server."}}}
+if(j.error==="auth"&&S.me){S.me=null;localStorage.removeItem("me");alert("Sesi berakhir. Silakan masuk lagi.");render();setTimeout(refresh,0)}return j}catch{badge(false);return{error:"Tidak dapat terhubung ke server."}}}
 function merge(p){const i=S.posters.findIndex(x=>x.id===p.id);i<0?S.posters.push(p):S.posters[i]=p}
 async function mut(action,data){const j=await call(action,data);if(!j.ok){alert(j.error||"Gagal menyimpan.");await refresh();return null}if(j.poster)merge(j.poster);return j}
 async function refresh(){const j=await call("list");if(j.ok){S.posters=j.posters;S.saran=j.saran||[];if(j.cfg)S.cfg=j.cfg}render()}
 async function loadUsers(){const j=await call("users");if(j.ok){S.users=j.users;render()}}
-async function boot(){try{S.me=JSON.parse(sessionStorage.getItem("me"))}catch{}render();await refresh()}
+async function boot(){try{S.me=JSON.parse(localStorage.getItem("me"))}catch{}render();await refresh()}
 const vis=p=>p.status==="maqbul"&&(p.posted||p.archived);
 const STAR='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>';
 const ORN='<svg class="orn %s" viewBox="0 0 130 130" aria-hidden="true"><g fill="none" stroke="#B8903A" stroke-opacity=".6" stroke-width="1.5"><path d="M0 40A40 40 0 0 0 40 0M0 70A70 70 0 0 0 70 0M0 100A100 100 0 0 0 100 0"/><rect x="6" y="6" width="14" height="14" transform="rotate(45 13 13)"/></g></svg>';
@@ -166,8 +171,14 @@ function saran(){return`<h2>${T("saranTitle")}</h2><p class="lead">${T("saranDes
 function loginV(){return`<h2>Masuk Admin</h2><p class="lead">Gunakan username dan password dari Administrator Mutlak.</p><form class="box" id="lf" style="max-width:380px"><label>Username</label><input name="u" autocomplete="username" required><label>Password</label><input name="p" type="password" autocomplete="current-password" required><p><button class="btn">Masuk</button></p></form>`}
 function saranList(){const m=can.saran(S.me.role);return S.saran.length?S.saran.map(s=>`<div class="box"><div class="row"><b style="flex:1">${esc(s.name||"Anonim")} <small>${fmt(s.at)[1]}</small></b><span class="badge">${SS[s.status]||s.status}</span></div><p>${esc(s.text)}</p>${s.image?`<img src="${s.image}" alt="" style="max-width:260px;border-radius:8px">`:""}
 ${m?`<div class="row" style="margin-top:8px"><select class="sel" data-sst="${s.id}">${Object.entries(SS).map(([k,v])=>`<option value="${k}" ${k===s.status?"selected":""}>${v}</option>`).join("")}</select><button class="btn r s" data-act="dsaran" data-id="${s.id}">Hapus</button></div>`:""}</div>`).join(""):empty("Belum ada saran masuk.")}
-function panel(){const r=S.me.role,nb=S.saran.filter(s=>s.status==="baru").length,tabs=[["galeri","Galeri"],["rekap","Tabel rekap"],...(can.up(r)?[["unggah","Unggah poster"]]:[]),["saran","Saran masuk"+(nb?` (${nb} baru)`:"")],...(r==="super"?[["set","Pengaturan"]]:[]),["akun","Akun saya"]];
-let v="";if(S.tab==="galeri")v=S.posters.length?`<div class="grid">${S.posters.map(p=>`<button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt=""><div class="m"><b>${esc(p.name)}</b><span class="badge b-${p.status}">${st(p.status)}</span><div class="chk"><small>${p.printed?"Print ✓":'<span class="tabung">Tabungan</span>'} ${p.posted?"Tempel ✓":""} ${p.archived?"Arsip ✓":""}</small></div></div></button>`).join("")}</div>`:empty("Belum ada poster. Mulai dari tab Unggah poster.");
+function gal(ps,t){return ps.length?`<div class="grid">${ps.map(p=>`<button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt=""><div class="m"><b>${esc(p.name)}</b><span class="badge b-${p.status}">${st(p.status)}</span><div class="chk"><small>${p.printed?"Print ✓":'<span class="tabung">Tabungan</span>'} ${p.posted?"Tempel ✓":""} ${p.archived?"Arsip ✓":""}</small></div></div></button>`).join("")}</div>`:empty(t)}
+function panel(){const r=S.me.role,u=r==="ustadz";
+if(u&&["galeri","saran","unggah","set"].includes(S.tab))S.tab="perlu";if(!u&&["perlu","sudah"].includes(S.tab))S.tab="galeri";
+const nb=S.saran.filter(s=>s.status==="baru").length,np=S.posters.filter(p=>p.status==="pending").length,
+tabs=u?[["perlu","Perlu Ditinjau"+(np?` (${np})`:"")],["sudah","Sudah Ditinjau"],["rekap","Tabel rekap"],["akun","Akun saya"]]:[["galeri","Galeri"],["rekap","Tabel rekap"],...(can.up(r)?[["unggah","Unggah poster"]]:[]),["saran","Saran masuk"+(nb?` (${nb} baru)`:"")],...(r==="super"?[["set","Pengaturan"]]:[]),["akun","Akun saya"]];
+let v="";if(S.tab==="galeri")v=gal(S.posters,"Belum ada poster. Mulai dari tab Unggah poster.");
+if(S.tab==="perlu")v=gal(S.posters.filter(p=>p.status==="pending"),"Semua poster sudah ditinjau.");
+if(S.tab==="sudah")v=gal(S.posters.filter(p=>p.status!=="pending"),"Belum ada poster yang ditinjau.");
 if(S.tab==="rekap")v=rekap();if(S.tab==="unggah")v=`<div class="box"><label>Pilih file poster (boleh banyak). Nama poster diisi otomatis dari nama file dan bisa diubah.</label><input type="file" accept="image/*" multiple data-up></div>`;
 if(S.tab==="saran")v=saranList();if(S.tab==="set")v=settings();if(S.tab==="akun")v=akunV();
 return`<div class="row"><h2 style="flex:1">Panel ${esc(ROLE[r])}</h2><span>${esc(S.me.u)}</span><button class="btn o s" data-act="logout">Keluar</button></div><div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${v}`}
@@ -177,9 +188,11 @@ ${S.posters.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><i
 ${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"checked":""} ${c} data-chk="${k}" data-id="${p.id}" aria-label="${k}">${k==="printed"&&!p.printed?'<div class="tabung">tabungan</div>':""}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody></table></div>`}
 function settings(){return`<div class="box"><h3>Logo</h3><p class="lead">Logo institut tampil paling atas; logo lainnya berjajar di bawahnya.</p><div class="lgrid">${Object.keys(LN).map(k=>`<div><b>${esc(LN[k])}</b><img src="${L(k)||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt=""><input type="file" accept="image/*" data-logo="${k}"><button class="btn o s" data-act="rlogo" data-id="${k}">Reset</button></div>`).join("")}</div></div>
 <div class="box"><h3>Kata-kata website</h3><form id="tf">${Object.keys(D).map(k=>`<label>${DL[k]}</label><input name="${k}" value="${esc(S.cfg.texts[k]??D[k])}">`).join("")}<p class="row"><button class="btn">Simpan teks</button><button type="button" class="btn o" data-act="rtext">Reset ke bawaan</button></p></form></div>
-<div class="box"><div class="row"><h3 style="flex:1">Akun</h3><button class="btn o s" data-act="tpw">${S.showPw?"Sembunyikan":"Tampilkan"} password</button></div><p class="lead" style="margin:4px 0 8px">Password tercatat di sini supaya Anda bisa membantu admin yang lupa. Admin juga bisa menggantinya sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="row" style="margin:6px 0"><b style="flex:1">${esc(u.u)}</b><span>${esc(ROLE[u.role]||u.role)}</span><code>${S.showPw?esc(u.pw||"(belum tercatat)"):"••••••"}</code><button class="btn o s" data-act="rpw" data-id="${esc(u.u)}">Ganti password</button>${u.u!==S.me.u?`<button class="btn r s" data-act="du" data-id="${esc(u.u)}">Hapus</button>`:""}</div>`).join("")}
+<div class="box"><div class="row"><h3 style="flex:1">Akun</h3><button class="btn o s" data-act="tpw">${S.showPw?"Sembunyikan":"Tampilkan"} password</button></div><p class="lead" style="margin:4px 0 8px">Password tercatat di sini supaya Anda bisa membantu admin yang lupa. Admin juga bisa menggantinya sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="acc"><b class="nm">${esc(u.u)}</b><span class="badge">${esc(ROLE[u.role]||u.role)}</span><code>${S.showPw?esc(u.pw||"(belum tercatat)"):"••••••"}</code><button class="btn o s" data-act="eu" data-id="${esc(u.u)}">Edit</button></div>`).join("")}
 <form id="uf" class="row" style="margin-top:12px"><input name="u" placeholder="Username baru" required><input name="p" placeholder="Password (min. 6 karakter)" required minlength="6"><select name="r">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><button class="btn">Tambah akun</button></form></div>`}
 function akunV(){return`<form class="box" id="pf" style="max-width:420px"><h3>Ganti password saya</h3><p class="lead" style="margin:4px 0 0">Password baru juga tercatat di Administrator Mutlak. Jangan memakai password yang sama dengan akun lain (email, media sosial, dan sebagainya).</p><label>Password lama</label><input name="o" type="password" autocomplete="current-password" required><label>Password baru (min. 6 karakter)</label><input name="n" type="password" minlength="6" autocomplete="new-password" required><label>Ulangi password baru</label><input name="n2" type="password" minlength="6" autocomplete="new-password" required><p><button class="btn">Simpan password</button></p></form>`}
+function openEdit(n){const u=S.users.find(x=>x.u===n);if(!u)return;const self=u.u===S.me.u;
+$("#dlg").innerHTML=`<div style="padding:18px"><button class="btn o s x" data-act="close">Tutup</button><h3>Edit akun</h3><form id="ef" data-u="${esc(u.u)}"><label>Username</label><input name="nu" value="${esc(u.u)}" required minlength="3" maxlength="30"><label>Password${u.pw?"":" (belum tercatat, isi untuk mencatat)"}</label><input name="p" value="${esc(u.pw||"")}" minlength="6" autocomplete="off" placeholder="Min. 6 karakter"><label>Peran</label><select name="r" ${self?"disabled":""}>${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${k===u.role?"selected":""}>${v}</option>`).join("")}</select><p class="row" style="margin-top:14px"><button class="btn">Simpan perubahan</button>${self?"":`<button type="button" class="btn r" data-act="du" data-id="${esc(u.u)}">Hapus akun</button>`}</p></form></div>`;$("#dlg").showModal()}
 function openP(id){const p=S.posters.find(x=>x.id===id);if(!p)return;const me=S.me,r=me&&me.role,cs=p.comments.filter(c=>me||!c.internal),canPub=!me&&p.status==="maqbul",own=me&&(r!=="kreator"||p.by===me.u);
 $("#dlg").innerHTML=`<div class="dl"><div><img class="big" src="${p.image}" alt="${esc(p.name)}"></div><div><button class="btn o s x" data-act="close">Tutup</button><h3>${esc(p.name)}</h3>
 <p><span class="badge b-${p.status}">${st(p.status)}</span> ${p.edisi?`<span class="badge">${esc(p.edisi)}</span>`:""}</p>
@@ -196,14 +209,15 @@ document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;c
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=S.posters.find(x=>x.id===id);
 if(a==="open")openP(id);else if(a==="close")$("#dlg").close();
 else if(a==="tab"){S.tab=id;render();if(id==="set")loadUsers();if(id==="saran")refresh()}
-else if(a==="logout"){await call("logout");S.me=null;sessionStorage.removeItem("me");S.saran=[];await refresh()}
+else if(a==="logout"){await call("logout");S.me=null;localStorage.removeItem("me");S.saran=[];await refresh()}
 else if(a==="dec"&&p){if(await mut("decide",{id,status:b.dataset.v})){openP(id);render()}}
 else if(a==="rn"&&p){if(await mut("rename",{id,name:$("#rn").value.trim()||p.name})){openP(id);render()}}
 else if(a==="del"&&p&&confirm("Batalkan unggahan poster ini?")){if(await mut("delete",{id})){S.posters=S.posters.filter(x=>x.id!==id);$("#dlg").close();render()}}
 else if(a==="rlogo"){delete S.cfg.logos[id];await call("saveCfg",S.cfg);render()}
 else if(a==="rtext"){S.cfg.texts={};await call("saveCfg",S.cfg);render()}
 else if(a==="rpw"){const n=prompt("Password baru untuk "+id+" (min. 6 karakter)");if(n){const j=await call("saveUser",{u:id,p:n});alert(j.ok?"Password diganti.":j.error)}}
-else if(a==="du"&&confirm("Hapus akun "+id+"?")){const j=await call("deleteUser",{u:id});if(!j.ok)alert(j.error);loadUsers()}
+else if(a==="du"&&confirm("Hapus akun "+id+"?")){const j=await call("deleteUser",{u:id});if(!j.ok)alert(j.error);$("#dlg").close();loadUsers()}
+else if(a==="eu")openEdit(id);
 else if(a==="tpw"){S.showPw=!S.showPw;render()}
 else if(a==="dsaran"&&confirm("Hapus saran ini?")){const j=await call("deleteSaran",{id});if(j.ok)S.saran=S.saran.filter(x=>x.id!==id);else alert(j.error);render()}});
 document.addEventListener("change",async e=>{const t=e.target;
@@ -217,11 +231,13 @@ if(t.dataset.up!==undefined){const fs=[...t.files];let i=0;for(const f of fs){$(
 if(t.dataset.logo){S.cfg.logos[t.dataset.logo]=await img(t.files[0],500,"image/png");await call("saveCfg",S.cfg);render()}});
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),btn=f.querySelector("button");if(btn)btn.disabled=true;
 try{
-if(f.id==="lf"){const j=await call("login",{u:d.u.trim(),p:d.p});if(j.ok){S.me={u:j.u,role:j.role,token:j.token};sessionStorage.setItem("me",JSON.stringify(S.me));await refresh()}else alert(j.error)}
+if(f.id==="lf"){const j=await call("login",{u:d.u.trim(),p:d.p});if(j.ok){S.me={u:j.u,role:j.role,token:j.token};S.tab=j.role==="ustadz"?"perlu":"galeri";localStorage.setItem("me",JSON.stringify(S.me));await refresh()}else alert(j.error)}
 if(f.id==="sf"){const j=await call("addSaran",{id:uid(),name:d.n.trim(),text:d.t,image:d.i&&d.i.size?await img(d.i,900):""});if(j.ok){f.reset();alert("Terima kasih, saran Anda sudah terkirim.")}else alert(j.error)}
 if(f.id==="cf"){const j=await mut("comment",{id:f.dataset.id,text:d.t,name:d.n||""});if(j){openP(f.dataset.id);render()}}
 if(f.id==="pf"){if(d.n!==d.n2){alert("Password baru dan ulangannya tidak sama.")}else{const j=await call("changePw",{old:d.o,new:d.n});if(j.ok){f.reset();alert("Password berhasil diganti.")}else alert(j.error)}}
 if(f.id==="tf"){S.cfg.texts=d;const j=await call("saveCfg",S.cfg);render();alert(j.ok?"Teks tersimpan.":j.error)}
+if(f.id==="ef"){const u=S.users.find(x=>x.u===f.dataset.u),j=await call("editUser",{u:u.u,nu:d.nu.trim(),p:d.p&&d.p!==(u.pw||"")?d.p:"",role:d.r||u.role});
+if(j.ok){if(u.u===S.me.u&&j.u!==u.u){S.me.u=j.u;localStorage.setItem("me",JSON.stringify(S.me))}$("#dlg").close();loadUsers()}else alert(j.error)}
 if(f.id==="uf"){const j=await call("saveUser",{u:d.u.trim(),p:d.p,role:d.r});if(!j.ok)alert(j.error);loadUsers()}
 }finally{if(btn)btn.disabled=false}});
 boot();
