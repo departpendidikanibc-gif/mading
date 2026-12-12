@@ -117,10 +117,16 @@ html,body{overflow-x:hidden}dialog{overflow:auto}
 .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--iv2);border-radius:10px;margin:8px 0;background:#fffdf6}
 .acc .nm{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
 @media(max-width:560px){main{padding:18px 12px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{padding:14px}.tabs button{padding:7px 12px;font-size:.9rem}.row input,.row select{flex:1 1 100%}.dl{padding:14px;gap:12px}h2{font-size:1.5rem}.card .m{padding:8px 10px}.card b{font-size:.92rem}}
+#pa{display:none}
+.pg{text-align:center;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}
+.pg img{display:block;margin:0 auto;max-width:100%;object-fit:contain}
+.pt h3{margin:0 0 4px}.pt p{margin:0 0 10px}.pt table{min-width:0;width:100%;font-size:10pt}.pt th,.pt td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:middle}.pt img{height:46px;width:auto}
+@media print{body.pr>*:not(#pa){display:none!important}body.pr #pa{display:block}body.pr{background:#fff}}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
 <dialog id="dlg"></dialog>
+<div id="pa"></div>
 <script src="config.js"></script>
 <script>
 const API=String(window.MADING_API||"").trim();
@@ -133,7 +139,7 @@ footer:"© Departemen Pendidikan Institut Al-Bahjah Cirebon — STAInfoBA & ال
 const DL={siteTitle:"Judul situs",siteSub:"Subjudul situs",navHome:"Menu pekan ini",navPrev:"Menu edisi sebelumnya",navSaran:"Menu kotak saran",navPanel:"Tombol panel admin (pojok kanan atas)",homeTitle:"Judul beranda",homeDesc:"Deskripsi beranda",prevTitle:"Judul edisi sebelumnya",prevDesc:"Deskripsi edisi sebelumnya",saranTitle:"Judul kotak saran",saranDesc:"Deskripsi kotak saran",footer:"Teks footer"};
 const ROLE={super:"Administrator Mutlak",ustadz:"Admin 1 (Ustadz)",rekap:"Admin 2 (Rekap & Eksekusi)",kreator:"Tim Kreator (Admin 3–10)"};
 const SS={baru:"Baru",dibaca:"Sudah dibaca",ditindaklanjuti:"Ditindaklanjuti"};
-const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:""};
+const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:"",sel:[],pap:"A4",fit:"full"};
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T=k=>esc(S.cfg.texts[k]??D[k]),L=k=>S.cfg.logos[k]||LG[k],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const can={up:r=>["super","rekap","kreator"].includes(r),decide:r=>["super","ustadz"].includes(r),chk:r=>["super","rekap"].includes(r),saran:r=>["super","rekap"].includes(r)};
@@ -183,10 +189,10 @@ if(S.tab==="sudah")v=gal(S.posters.filter(p=>p.status!=="pending"),"Belum ada po
 if(S.tab==="rekap")v=rekap();if(S.tab==="unggah")v=`<div class="box"><label>Pilih file poster (boleh banyak). Nama poster diisi otomatis dari nama file dan bisa diubah.</label><input type="file" accept="image/*" multiple data-up></div>`;
 if(S.tab==="saran")v=saranList();if(S.tab==="set")v=settings();if(S.tab==="akun")v=akunV();
 return`<div class="row"><h2 style="flex:1">Panel ${esc(ROLE[r])}</h2><span>${esc(S.me.u)}</span><button class="btn o s" data-act="logout">Keluar</button></div><div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${v}`}
-function rekap(){const c=can.chk(S.me.role)?"":"disabled";
-return`<div class="tw"><table><thead><tr><th>No</th><th>Edisi Poster</th><th>Posternya</th><th>Nama Poster</th><th>Kumpulan Komentar</th><th>Status dari Ustadz</th><th>Ceklis di Print</th><th>Ceklis Ditempel</th><th>Ceklis di Arsipkan</th></tr></thead><tbody>
-${S.posters.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt="" data-act="open" data-id="${p.id}"></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td><span class="badge b-${p.status}">${st(p.status)}</span></td>
-${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"checked":""} ${c} data-chk="${k}" data-id="${p.id}" aria-label="${k}">${k==="printed"&&!p.printed?'<div class="tabung">tabungan</div>':""}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody></table></div>`}
+function rekap(){const c=can.chk(S.me.role)?"":"disabled",n=S.sel.length;
+return`<div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 10px;align-items:center"><label style="margin:0">Kertas</label><select id="pap"><option ${S.pap==="A4"?"selected":""}>A4</option><option ${S.pap==="A3"?"selected":""}>A3</option></select><label style="margin:0">Tampilan</label><select id="fit"><option value="full" ${S.fit==="full"?"selected":""}>Full halaman, tanpa margin</option><option value="fit" ${S.fit==="fit"?"selected":""}>Utuh, dengan margin</option></select><button class="btn s" data-act="prsel">Cetak poster terpilih (${n})</button><button class="btn o s" data-act="prtab">Cetak tabel rekap</button><button class="btn o s" data-act="selnew">Pilih yang diterima &amp; belum diprint</button><button class="btn o s" data-act="selall">Pilih semua</button><button class="btn o s" data-act="selnone">Kosongkan pilihan</button></div><div class="tw"><table><thead><tr><th>Pilih</th><th>No</th><th>Edisi Poster</th><th>Posternya</th><th>Nama Poster</th><th>Kumpulan Komentar</th><th>Status dari Ustadz</th><th>Ceklis di Print</th><th>Ceklis Ditempel</th><th>Ceklis di Arsipkan</th></tr></thead><tbody>
+${S.posters.map((p,i)=>`<tr><td><input type="checkbox" data-sel="${p.id}" ${S.sel.includes(p.id)?"checked":""} aria-label="Pilih ${esc(p.name)}"></td><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt="" data-act="open" data-id="${p.id}"></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td><span class="badge b-${p.status}">${st(p.status)}</span></td>
+${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"checked":""} ${c} data-chk="${k}" data-id="${p.id}" aria-label="${k}">${k==="printed"&&!p.printed?'<div class="tabung">tabungan</div>':""}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="10">Belum ada data.</td></tr>'}</tbody></table></div>`}
 function settings(){return`<div class="box"><h3>Logo</h3><p class="lead">Logo institut tampil paling atas; logo lainnya berjajar di bawahnya.</p><div class="lgrid">${Object.keys(LN).map(k=>`<div><b>${esc(LN[k])}</b><img src="${L(k)||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt=""><input type="file" accept="image/*" data-logo="${k}"><button class="btn o s" data-act="rlogo" data-id="${k}">Reset</button></div>`).join("")}</div></div>
 <div class="box"><h3>Kata-kata website</h3><form id="tf">${Object.keys(D).map(k=>`<label>${DL[k]}</label><input name="${k}" value="${esc(S.cfg.texts[k]??D[k])}">`).join("")}<p class="row"><button class="btn">Simpan teks</button><button type="button" class="btn o" data-act="rtext">Reset ke bawaan</button></p></form></div>
 <div class="box"><div class="row"><h3 style="flex:1">Akun</h3><button class="btn o s" data-act="tpw">${S.showPw?"Sembunyikan":"Tampilkan"} password</button></div><p class="lead" style="margin:4px 0 8px">Password tercatat di sini supaya Anda bisa membantu admin yang lupa. Admin juga bisa menggantinya sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="acc"><b class="nm">${esc(u.u)}</b><span class="badge">${esc(ROLE[u.role]||u.role)}</span><code>${S.showPw?esc(u.pw||"(belum tercatat)"):"••••••"}</code><button class="btn o s" data-act="eu" data-id="${esc(u.u)}">Edit</button></div>`).join("")}
@@ -207,6 +213,26 @@ function render(){const r=(location.hash||"#beranda").slice(1);$("#hdr").innerHT
 $("#main").innerHTML=r==="edisi"?prev():r==="saran"?saran():r==="panel"?(S.me?panel():loginV()):home();$("#ftr").innerHTML=T("footer");document.title=(S.cfg.texts.siteTitle||D.siteTitle)+" · Institut Al-Bahjah Cirebon"}
 addEventListener("hashchange",render);
 document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
+/* ---------- Cetak ---------- */
+const PAP={A4:{w:210,h:297},A3:{w:297,h:420}};
+function pgCss(z,f){const{w,h}=PAP[z]||PAP.A4;if(f==="full")return`@page port{size:${w}mm ${h}mm;margin:0}@page land{size:${h}mm ${w}mm;margin:0}@page tab{size:${h}mm ${w}mm;margin:10mm}.pg{page:port;width:${w}mm;height:${h-.5}mm;overflow:hidden}.pg img{width:100%;height:100%;max-height:none;object-fit:cover}.pg.l{page:land;width:${h}mm;height:${w-.5}mm}.pt{page:tab}`;
+return`@page port{size:${w}mm ${h}mm;margin:8mm}@page land{size:${h}mm ${w}mm;margin:8mm}@page tab{size:${h}mm ${w}mm;margin:10mm}.pg{page:port}.pg img{max-height:${h-17}mm}.pg.l{page:land}.pg.l img{max-height:${w-17}mm}.pt{page:tab}`}
+const waitImg=l=>Promise.race([Promise.all([...l].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,12000))]);
+async function doPrint(html){const pa=$("#pa");pa.innerHTML=html;let s=$("#pgs");if(!s){s=document.createElement("style");s.id="pgs";document.head.appendChild(s)}s.textContent=pgCss(S.pap,S.fit);
+const ims=pa.querySelectorAll(".pg img");await waitImg(pa.querySelectorAll("img"));ims.forEach(i=>{if(i.naturalWidth>i.naturalHeight)i.parentNode.classList.add("l")});
+return new Promise(ok=>{const done=()=>{removeEventListener("afterprint",done);document.body.classList.remove("pr");pa.innerHTML="";ok()};addEventListener("afterprint",done);document.body.classList.add("pr");setTimeout(()=>window.print(),50)})}
+const bigImg=u=>String(u).replace("sz=w1000","sz=w2000");
+async function printPosters(){const ps=S.posters.filter(p=>S.sel.includes(p.id));if(!ps.length){alert("Pilih dulu poster yang mau dicetak (centang kolom Pilih).");return}
+await doPrint(ps.map(p=>`<div class="pg"><img src="${bigImg(p.image)}" alt="${esc(p.name)}"></div>`).join(""));
+const todo=ps.filter(p=>!p.printed);
+if(can.chk(S.me.role)&&todo.length&&confirm(`Tandai ${todo.length} poster ini sebagai SUDAH DIPRINT?`)){for(const p of todo)await mut("check",{id:p.id,field:"printed",value:true})}
+S.sel=[];render()}
+async function printTable(){const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const rows=S.posters.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt=""></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td>${esc(st(p.status))}</td><td>${p.printed?"✓":""}</td><td>${p.posted?"✓":""}</td><td>${p.archived?"✓":""}</td></tr>`).join("");
+await doPrint(`<div class="pt"><h3>Rekap Mading Digital · Institut Al-Bahjah Cirebon</h3><p>Dicetak: ${tgl}</p><table><thead><tr><th>No</th><th>Edisi</th><th>Poster</th><th>Nama Poster</th><th>Komentar</th><th>Status</th><th>Print</th><th>Tempel</th><th>Arsip</th></tr></thead><tbody>${rows||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody></table></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!["prsel","prtab","selall","selnone","selnew"].includes(a))return;e.stopPropagation();
+if(a==="selall")S.sel=S.posters.map(p=>p.id);else if(a==="selnone")S.sel=[];else if(a==="selnew")S.sel=S.posters.filter(p=>p.status==="maqbul"&&!p.printed).map(p=>p.id);
+if(a==="prsel")return printPosters();if(a==="prtab")return printTable();render()},true);
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=S.posters.find(x=>x.id===id);
 if(a==="open")openP(id);else if(a==="close")$("#dlg").close();
 else if(a==="tab"){S.tab=id;render();if(id==="set")loadUsers();if(id==="saran")refresh()}
@@ -222,13 +248,16 @@ else if(a==="eu")openEdit(id);
 else if(a==="tpw"){S.showPw=!S.showPw;render()}
 else if(a==="dsaran"&&confirm("Hapus saran ini?")){const j=await call("deleteSaran",{id});if(j.ok)S.saran=S.saran.filter(x=>x.id!==id);else alert(j.error);render()}});
 document.addEventListener("change",async e=>{const t=e.target;
+if(t.id==="pap"){S.pap=t.value}
+if(t.id==="fit"){S.fit=t.value}
+if(t.dataset.sel){S.sel=t.checked?[...new Set([...S.sel,t.dataset.sel])]:S.sel.filter(x=>x!==t.dataset.sel);render()}
 if(t.id==="fe"){S.fe=t.value;render()}
 if(t.dataset.sst){const j=await call("setSaran",{id:t.dataset.sst,status:t.value});if(j.ok)S.saran.find(x=>x.id===t.dataset.sst).status=t.value;else alert(j.error);render()}
 if(t.dataset.chk){const p=S.posters.find(x=>x.id===t.dataset.id),k=t.dataset.chk,d={id:p.id,field:k,value:t.checked};
 if(k==="posted"&&t.checked){const n=prompt("Nama edisi untuk poster yang ditempel:",S.lastEdisi||"");if(!n){t.checked=false;return}S.lastEdisi=n;d.edisi=n}
 if(k==="archived"&&t.checked&&!p.posted){alert("Tempel poster lebih dulu sebelum diarsipkan.");t.checked=false;return}
 await mut("check",d);render()}
-if(t.dataset.up!==undefined){const fs=[...t.files];let i=0;for(const f of fs){$("#sync").textContent=`Mengunggah ${++i}/${fs.length}…`;await mut("upload",{id:uid(),name:f.name.replace(/\.[^.]+$/,""),image:await img(f)})}badge(true);S.tab="galeri";render()}
+if(t.dataset.up!==undefined){const fs=[...t.files];let i=0;for(const f of fs){$("#sync").textContent=`Mengunggah ${++i}/${fs.length}…`;await mut("upload",{id:uid(),name:f.name.replace(/\.[^.]+$/,""),image:await img(f,2400)})}badge(true);S.tab="galeri";render()}
 if(t.dataset.logo){S.cfg.logos[t.dataset.logo]=await img(t.files[0],500,"image/png");await call("saveCfg",S.cfg);render()}});
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),btn=f.querySelector("button");if(btn)btn.disabled=true;
 try{
