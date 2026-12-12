@@ -117,6 +117,13 @@ html,body{overflow-x:hidden}dialog{overflow:auto}
 .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--iv2);border-radius:10px;margin:8px 0;background:#fffdf6}
 .acc .nm{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
 @media(max-width:560px){main{padding:18px 12px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{padding:14px}.tabs button{padding:7px 12px;font-size:.9rem}.row input,.row select{flex:1 1 100%}.dl{padding:14px;gap:12px}h2{font-size:1.5rem}.card .m{padding:8px 10px}.card b{font-size:.92rem}}
+.cw{position:relative;display:flex}.cw .card{flex:1;min-width:0}
+.pick{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.94);border:1px solid #b9b3a3;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;cursor:pointer;z-index:2}
+.pick input{width:18px;height:18px;margin:0;accent-color:var(--em);cursor:pointer}
+.cw:hover .pick,.cw:focus-within .pick,.cw.on .pick{opacity:1}.cw.on .card{outline:3px solid var(--em);outline-offset:-3px}
+@media(hover:none){.pick{opacity:1}}
+.bw{position:relative}.dlb{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.dlb:hover,.dlb:focus-visible{background:var(--em)}.dlb[disabled]{opacity:.55;cursor:wait}
+#dbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#fff;border:1px solid var(--iv2);box-shadow:0 8px 28px rgba(0,0,0,.22);border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}#dbar[hidden]{display:none}#dbar .btn{display:inline-flex;align-items:center;gap:6px}#dbar svg{width:16px;height:16px}
 #pa{display:none}
 .pg{text-align:center;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}
 .pg img{display:block;margin:0 auto;max-width:100%;object-fit:contain}
@@ -127,6 +134,7 @@ html,body{overflow-x:hidden}dialog{overflow:auto}
 <div class="sync" id="sync">Memuat…</div>
 <dialog id="dlg"></dialog>
 <div id="pa"></div>
+<div id="dbar" hidden></div>
 <script src="config.js"></script>
 <script>
 const API=String(window.MADING_API||"").trim();
@@ -139,7 +147,7 @@ footer:"© Departemen Pendidikan Institut Al-Bahjah Cirebon — STAInfoBA & ال
 const DL={siteTitle:"Judul situs",siteSub:"Subjudul situs",navHome:"Menu pekan ini",navPrev:"Menu edisi sebelumnya",navSaran:"Menu kotak saran",navPanel:"Tombol panel admin (pojok kanan atas)",homeTitle:"Judul beranda",homeDesc:"Deskripsi beranda",prevTitle:"Judul edisi sebelumnya",prevDesc:"Deskripsi edisi sebelumnya",saranTitle:"Judul kotak saran",saranDesc:"Deskripsi kotak saran",footer:"Teks footer"};
 const ROLE={super:"Administrator Mutlak",ustadz:"Admin 1 (Ustadz)",rekap:"Admin 2 (Rekap & Eksekusi)",kreator:"Tim Kreator (Admin 3–10)"};
 const SS={baru:"Baru",dibaca:"Sudah dibaca",ditindaklanjuti:"Ditindaklanjuti"};
-const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:"",sel:[],pap:"A4",fit:"full"};
+const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:"",sel:[],pap:"A4",fit:"full",dsel:[]};
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T=k=>esc(S.cfg.texts[k]??D[k]),L=k=>S.cfg.logos[k]||LG[k],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const can={up:r=>["super","rekap","kreator"].includes(r),decide:r=>["super","ustadz"].includes(r),chk:r=>["super","rekap"].includes(r),saran:r=>["super","rekap"].includes(r)};
@@ -166,7 +174,7 @@ return`<div class="top"><a class="adm ${r==="panel"?"on":""}" href="#panel">${S.
 <div class="ttl"><h1>${T("siteTitle")}</h1><p>${T("siteSub")}</p></div>
 <div class="info"><span class="pill">${esc(wd)}, ${esc(ms)}</span><i>◆</i><span class="pill">${esc(hj)} H</span><i>◆</i><span class="pill gold">${ed}</span></div></div>
 <div class="band"></div><nav><div class="in">${n("beranda","navHome")}${n("edisi","navPrev")}${n("saran","navSaran")}</div></nav>`}
-function card(p){return`<button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><div class="m"><b>${esc(p.name)}</b><small>${esc(p.edisi||"")}</small></div></button>`}
+function card(p){const on=S.dsel.includes(p.id);return`<div class="cw${on?" on":""}"><button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><div class="m"><b>${esc(p.name)}</b><small>${esc(p.edisi||"")}</small></div></button><label class="pick" title="Pilih untuk diunduh"><input type="checkbox" data-dsel="${p.id}" ${on?"checked":""} aria-label="Pilih ${esc(p.name)}"></label></div>`}
 const empty=t=>`<div class="empty">${t}</div>`;
 function home(){const a=S.posters.filter(p=>vis(p)&&p.posted&&!p.archived);
 return`<h2>${T("homeTitle")}</h2><p class="lead">${T("homeDesc")}</p>${a.length?`<div class="grid">${a.map(card).join("")}</div>`:empty("Belum ada poster yang ditempel pekan ini.")}`}
@@ -201,7 +209,7 @@ function akunV(){return`<form class="box" id="pf" style="max-width:420px"><h3>Ga
 function openEdit(n){const u=S.users.find(x=>x.u===n);if(!u)return;const self=u.u===S.me.u;
 $("#dlg").innerHTML=`<div style="padding:18px"><button class="btn o s x" data-act="close">Tutup</button><h3>Edit akun</h3><form id="ef" data-u="${esc(u.u)}"><label>Username</label><input name="nu" value="${esc(u.u)}" required minlength="3" maxlength="30"><label>Password${u.pw?"":" (belum tercatat, isi untuk mencatat)"}</label><input name="p" value="${esc(u.pw||"")}" minlength="6" autocomplete="off" placeholder="Min. 6 karakter"><label>Peran</label><select name="r" ${self?"disabled":""}>${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${k===u.role?"selected":""}>${v}</option>`).join("")}</select><p class="row" style="margin-top:14px"><button class="btn">Simpan perubahan</button>${self?"":`<button type="button" class="btn r" data-act="du" data-id="${esc(u.u)}">Hapus akun</button>`}</p></form></div>`;$("#dlg").showModal()}
 function openP(id){const p=S.posters.find(x=>x.id===id);if(!p)return;const me=S.me,r=me&&me.role,cs=p.comments.filter(c=>me||!c.internal),canPub=!me&&p.status==="maqbul",own=me&&(r!=="kreator"||p.by===me.u);
-$("#dlg").innerHTML=`<div class="dl"><div><img class="big" src="${p.image}" alt="${esc(p.name)}"></div><div><button class="btn o s x" data-act="close">Tutup</button><h3>${esc(p.name)}</h3>
+$("#dlg").innerHTML=`<div class="dl"><div class="bw"><img class="big" src="${p.image}" alt="${esc(p.name)}"><button class="dlb" data-act="dl1" data-id="${p.id}" title="Unduh gambar (kualitas asli)" aria-label="Unduh gambar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div><button class="btn o s x" data-act="close">Tutup</button><h3>${esc(p.name)}</h3>
 <p><span class="badge b-${p.status}">${st(p.status)}</span> ${p.edisi?`<span class="badge">${esc(p.edisi)}</span>`:""}</p>
 ${me&&can.up(r)&&own?`<label>Ganti nama poster</label><div class="row"><input id="rn" value="${esc(p.name)}"><button class="btn s" data-act="rn" data-id="${p.id}">Simpan</button></div>`:""}
 ${me&&can.decide(r)?`<div class="row" style="margin:12px 0"><button class="btn s" data-act="dec" data-id="${p.id}" data-v="maqbul">Terima</button><button class="btn r s" data-act="dec" data-id="${p.id}" data-v="mardud">Tolak</button></div>`:""}
@@ -213,6 +221,40 @@ function render(){const r=(location.hash||"#beranda").slice(1);$("#hdr").innerHT
 $("#main").innerHTML=r==="edisi"?prev():r==="saran"?saran():r==="panel"?(S.me?panel():loginV()):home();$("#ftr").innerHTML=T("footer");document.title=(S.cfg.texts.siteTitle||D.siteTitle)+" · Institut Al-Bahjah Cirebon"}
 addEventListener("hashchange",render);
 document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
+/* ---------- Unduh gambar ---------- */
+const DLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>';
+let dlBusy=false;
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate())&0xFFFF,tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1))&0xFFFF;
+for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+parts.push(lh.buffer,nm,f.data);
+const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+cen.push(ch.buffer,nm);off+=30+nm.length+sz}
+let cs=0;for(const c of cen)cs+=c.byteLength;
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cen,e.buffer],{type:"application/zip"})}
+function saveBlob(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
+const safeName=s=>String(s||"poster").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim().slice(0,80)||"poster";
+async function fetchFile(p){const j=await call("file",{id:p.id});if(!j||!j.ok)throw new Error((j&&j.error)||"Gagal mengunduh.");
+const bin=atob(j.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[j.mime]||"jpg";return{name:safeName(p.name)+"."+ext,data:u,mime:j.mime||"image/jpeg"}}
+function dlFail(p,err){const m=String(err&&err.message||err);if(/tidak dikenal/i.test(m)&&p){window.open("https://drive.google.com/uc?export=download&id="+encodeURIComponent(p.fid),"_blank");return}alert("Gagal mengunduh: "+m)}
+async function dlOne(id,btn){if(dlBusy)return;const p=S.posters.find(x=>x.id===id);if(!p)return;dlBusy=true;if(btn)btn.disabled=true;
+try{const f=await fetchFile(p);saveBlob(new Blob([f.data],{type:f.mime}),f.name)}catch(e){dlFail(p,e)}finally{dlBusy=false;if(btn)btn.disabled=false}}
+async function dlSelected(){if(dlBusy)return;const ps=S.dsel.map(id=>S.posters.find(x=>x.id===id)).filter(Boolean);if(!ps.length)return;dlBusy=true;const bar=$("#dbar");
+try{const files=[],used={};for(let i=0;i<ps.length;i++){bar.innerHTML=`<b>Mengunduh ${i+1} dari ${ps.length}…</b>`;const f=await fetchFile(ps[i]);
+let n=f.name;if(used[n]){const k=n.lastIndexOf(".");n=n.slice(0,k)+" ("+(++used[f.name])+")"+n.slice(k)}else used[n]=1;files.push({name:n,data:f.data,mime:f.mime})}
+if(files.length===1)saveBlob(new Blob([files[0].data],{type:files[0].mime}),files[0].name);
+else{const d=new Date(),z=n=>String(n).padStart(2,"0");saveBlob(makeZip(files),`mading-poster-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.zip`)}
+S.dsel=[]}catch(e){dlFail(ps.length===1?ps[0]:null,e)}finally{dlBusy=false;updDl()}}
+function updDl(){const bar=$("#dbar");if(!bar)return;document.querySelectorAll(".cw").forEach(w=>{const c=w.querySelector("[data-dsel]");if(!c)return;const on=S.dsel.includes(c.dataset.dsel);w.classList.toggle("on",on);c.checked=on});
+const n=S.dsel.length;if(dlBusy)return;if(!n){bar.hidden=true;bar.innerHTML="";return}
+bar.hidden=false;bar.innerHTML=`<b>${n} dipilih</b><button class="btn o s" data-act="dlall">Pilih semua</button><button class="btn o s" data-act="dlclr">Batal</button><button class="btn s" data-act="dlsel">${DLI} Unduh${n>1?" (ZIP)":""}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!["dl1","dlsel","dlall","dlclr"].includes(a))return;e.stopPropagation();
+if(a==="dl1")dlOne(b.dataset.id,b);else if(a==="dlsel")dlSelected();else if(a==="dlall"){S.dsel=[...new Set([...S.dsel,...[...document.querySelectorAll("[data-dsel]")].map(x=>x.dataset.dsel)])];updDl()}else{S.dsel=[];updDl()}},true);
+new MutationObserver(updDl).observe($("#main"),{childList:true});
 /* ---------- Cetak ---------- */
 const PAP={A4:{w:210,h:297},A3:{w:297,h:420}};
 function pgCss(z,f){const{w,h}=PAP[z]||PAP.A4;if(f==="full")return`@page port{size:${w}mm ${h}mm;margin:0}@page land{size:${h}mm ${w}mm;margin:0}@page tab{size:${h}mm ${w}mm;margin:10mm}.pg{page:port;width:${w}mm;height:${h-.5}mm;overflow:hidden}.pg img{width:100%;height:100%;max-height:none;object-fit:cover}.pg.l{page:land;width:${h}mm;height:${w-.5}mm}.pt{page:tab}`;
@@ -249,6 +291,7 @@ else if(a==="tpw"){S.showPw=!S.showPw;render()}
 else if(a==="dsaran"&&confirm("Hapus saran ini?")){const j=await call("deleteSaran",{id});if(j.ok)S.saran=S.saran.filter(x=>x.id!==id);else alert(j.error);render()}});
 document.addEventListener("change",async e=>{const t=e.target;
 if(t.id==="pap"){S.pap=t.value}
+if(t.dataset.dsel){S.dsel=t.checked?[...new Set([...S.dsel,t.dataset.dsel])]:S.dsel.filter(x=>x!==t.dataset.dsel);updDl()}
 if(t.id==="fit"){S.fit=t.value}
 if(t.dataset.sel&&S.me&&can.chk(S.me.role)){S.sel=t.checked?[...new Set([...S.sel,t.dataset.sel])]:S.sel.filter(x=>x!==t.dataset.sel);render()}
 if(t.id==="fe"){S.fe=t.value;render()}
