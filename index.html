@@ -126,8 +126,7 @@ html,body{overflow-x:hidden}dialog{overflow:auto}
 #dbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#fff;border:1px solid var(--iv2);box-shadow:0 8px 28px rgba(0,0,0,.22);border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}#dbar[hidden]{display:none}#dbar .btn{display:inline-flex;align-items:center;gap:6px}#dbar svg{width:16px;height:16px}
 body{background:var(--iv) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B8903A' stroke-opacity='.24' stroke-width='1'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3Cg fill='%23B8903A' fill-opacity='.18'%3E%3Ccircle cx='0' cy='0' r='2.2'/%3E%3Ccircle cx='64' cy='0' r='2.2'/%3E%3Ccircle cx='0' cy='64' r='2.2'/%3E%3Ccircle cx='64' cy='64' r='2.2'/%3E%3C/g%3E%3C/svg%3E")}
 footer{position:relative}footer::before{content:"";display:block;height:12px;margin:-22px -16px 18px;background-color:var(--em2);background-image:linear-gradient(135deg,var(--gold) 25%,transparent 25%),linear-gradient(225deg,var(--gold) 25%,transparent 25%),linear-gradient(315deg,var(--gold) 25%,transparent 25%),linear-gradient(45deg,var(--gold) 25%,transparent 25%);background-size:12px 12px;background-position:-6px 0,-6px 0,0 0,0 0}
-button.adm{border:0;font-family:inherit;cursor:pointer;background:#B42318}
-button.adm:hover{background:#8A1A11}
+button.adm{border:0;font-family:inherit;cursor:pointer}
 .nok td{opacity:.62}.nok input[disabled]{cursor:not-allowed}
 #prog{position:fixed;inset:0 0 auto 0;width:100%;height:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;color:var(--em2)}#prog[hidden]{display:none}
 .pbar{height:4px;background:rgba(184,144,58,.2)}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--em));transition:width .18s linear;border-radius:0 4px 4px 0}
@@ -140,6 +139,28 @@ button.adm:hover{background:#8A1A11}
 .pg img{display:block;margin:0 auto;max-width:100%;object-fit:contain}
 .pt h3{margin:0 0 4px}.pt p{margin:0 0 10px}.pt table{min-width:0;width:100%;font-size:10pt}.pt th,.pt td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:middle}.pt img{height:46px;width:auto}
 @media print{body.pr>*:not(#pa){display:none!important}body.pr #pa{display:block}body.pr{background:#fff}}
+.tw.rk{max-height:72vh;overflow:auto}
+.rk th{position:sticky;top:0;z-index:3}
+.th{display:flex;align-items:center;justify-content:space-between;gap:6px}
+th .fb{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:6px;cursor:pointer;font:inherit;line-height:1;padding:4px 7px}
+th .fb:hover{background:rgba(255,255,255,.32)}th .fb.on{background:var(--gold)}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.fbar small{color:var(--mut)}
+.chip{border:1px solid var(--em);background:#fff;color:var(--em);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
+.chip.on{background:var(--em);color:#fff}
+#fmenu{display:none;position:fixed;z-index:50;background:#fff;border:1px solid var(--gold);border-radius:12px;box-shadow:0 10px 30px #0004;padding:10px;width:min(300px,92vw);max-height:84vh;overflow:auto}
+.fm-t{font-weight:700;color:var(--em2);margin:2px 2px 6px}
+.fm-s{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:.9rem;color:var(--ink)}
+.fm-s:hover{background:var(--iv2)}.fm-s.on{background:#d9efe3;color:var(--ok)}
+.fm-q{margin:8px 0}
+.fm-l{max-height:200px;overflow:auto;border:1px solid var(--iv2);border-radius:8px;padding:4px 6px;margin:6px 0 10px}
+.fm-i{display:flex;gap:8px;align-items:center;margin:0;padding:4px 2px;font-size:.9rem;color:var(--ink);cursor:pointer}
+.fm-i input{width:18px;height:18px;padding:0;accent-color:var(--em)}
+.pw{position:relative;display:block}.pw input{padding-right:46px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:0}
+.eye:hover{color:var(--em)}
+.note{background:#fffdf6;border:1px solid var(--gold2);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.92rem}
+.note ul{margin:6px 0 0;padding-left:20px}.note li{margin:2px 0}
+@media(max-width:720px){.tw.rk{max-height:68vh}}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
@@ -159,7 +180,7 @@ footer:"© Departemen Pendidikan Institut Al-Bahjah Cirebon — STAInfoBA & ال
 const DL={siteTitle:"Judul situs",siteSub:"Subjudul situs",navHome:"Menu pekan ini",navPrev:"Menu edisi sebelumnya",navSaran:"Menu kotak saran",navPanel:"Tombol panel admin (di menu navigasi)",navLogin:"Tombol masuk admin (pojok kanan atas)",homeTitle:"Judul beranda",homeDesc:"Deskripsi beranda",prevTitle:"Judul edisi sebelumnya",prevDesc:"Deskripsi edisi sebelumnya",saranTitle:"Judul kotak saran",saranDesc:"Deskripsi kotak saran",footer:"Teks footer"};
 const ROLE={super:"Superadmin",ustadz:"Ustadz",rekap:"Admin",kreator:"Kreator"};
 const SS={baru:"Baru",dibaca:"Sudah dibaca",ditindaklanjuti:"Ditindaklanjuti"};
-const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:"",sel:[],pap:"A4",fit:"full",dsel:[]};
+const S={posters:[],saran:[],users:[],cfg:{texts:{},logos:{}},me:null,tab:"galeri",q:"",fe:"",sel:[],pap:"A4",fit:"full",dsel:[],rf:{},rs:null,gf:{},gs:null};
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T=k=>esc(S.cfg.texts[k]??D[k]),L=k=>S.cfg.logos[k]||LG[k],uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const can={up:r=>["super","ustadz","rekap","kreator"].includes(r),decide:r=>["super","ustadz"].includes(r),chk:r=>["super","rekap"].includes(r),saran:r=>["super","rekap"].includes(r)};
@@ -198,7 +219,70 @@ function saran(){return`<h2>${T("saranTitle")}</h2><p class="lead">${T("saranDes
 function loginV(){return`<h2>Masuk Admin</h2><p class="lead">Gunakan username dan password dari Superadmin.</p><form class="box" id="lf" style="max-width:380px"><label>Username</label><input name="u" autocomplete="username" required><label>Password</label><input name="p" type="password" autocomplete="current-password" required><p><button class="btn">Masuk</button></p></form>`}
 function saranList(){const m=can.saran(S.me.role);return S.saran.length?S.saran.map(s=>`<div class="box"><div class="row"><b style="flex:1">${esc(s.name||"Anonim")} <small>${fmt(s.at)[1]}</small></b><span class="badge">${SS[s.status]||s.status}</span></div><p>${esc(s.text)}</p>${s.image?`<img src="${s.image}" alt="" style="max-width:260px;border-radius:8px">`:""}
 ${m?`<div class="row" style="margin-top:8px"><select class="sel" data-sst="${s.id}">${Object.entries(SS).map(([k,v])=>`<option value="${k}" ${k===s.status?"selected":""}>${v}</option>`).join("")}</select><button class="btn r s" data-act="dsaran" data-id="${s.id}">Hapus</button></div>`:""}</div>`).join(""):empty("Belum ada saran masuk.")}
-function gal(ps,t){return ps.length?`<div class="grid">${ps.map(p=>`<button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt=""><div class="m"><b>${esc(p.name)}</b><span class="badge b-${p.status}">${st(p.status)}</span>${p.status==="maqbul"?`<div class="chk"><small>${p.printed?"Print ✓":'<span class="tabung">Tabungan</span>'} ${p.posted?"Tempel ✓":""} ${p.archived?"Arsip ✓":""}</small></div>`:""}</div></button>`).join("")}</div>`:empty(t)}
+/* ---------- Autofilter (galeri & tabel rekap) ---------- */
+const MON=ts=>ts?new Date(ts).toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"(Kosong)";
+const MK=ts=>{if(!ts)return 1e9;const d=new Date(ts);return d.getFullYear()*12+d.getMonth()};
+const YN=b=>b?"Sudah":"Belum",SO={pending:0,maqbul:1,mardud:2};
+const fd=ts=>ts?new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"—";
+const CD={
+no:{l:"No",t:"n",v:(p,i)=>String(i+1),k:(p,i)=>i},
+edisi:{l:"Edisi Poster",t:"s",v:p=>p.edisi||"(Kosong)",k:p=>(p.edisi||"\uffff").toLowerCase()},
+name:{l:"Nama Poster",t:"s",v:p=>p.name,k:p=>p.name.toLowerCase()},
+kom:{l:"Kumpulan Komentar",t:"n",v:p=>String(p.comments.length),k:p=>p.comments.length},
+status:{l:"Status dari Ustadz",t:"n",v:p=>st(p.status),k:p=>SO[p.status]},
+printed:{l:"Ceklis di Print",t:"n",v:p=>YN(p.printed),k:p=>+!!p.printed},
+posted:{l:"Ceklis Ditempel",t:"n",v:p=>YN(p.posted),k:p=>+!!p.posted},
+archived:{l:"Ceklis di Arsipkan",t:"n",v:p=>YN(p.archived),k:p=>+!!p.archived},
+at:{l:"Tgl. Unggah",t:"d",v:p=>MON(p.at),k:p=>p.at||0,d:p=>p.at},
+pat:{l:"Tgl. Tempel",t:"d",v:p=>MON(p.postedAt),k:p=>p.postedAt||0,d:p=>p.postedAt}};
+const GL={name:"Nama",status:"Status",edisi:"Edisi",printed:"Print",posted:"Tempel",archived:"Arsip",at:"Tgl. Unggah",pat:"Tgl. Tempel"};
+function fview(sc,list){const F=S[sc+"f"],so=S[sc+"s"];let a=list.filter(x=>Object.keys(F).every(k=>F[k].includes(CD[k].v(x.p,x.i))));
+if(so){const c=CD[so.k];a=[...a].sort((x,y)=>{if(c.t==="d"){const bx=!c.d(x.p),by=!c.d(y.p);if(bx||by)return bx-by;
+if(so.m==="mon"){const dx=new Date(c.d(x.p)),dy=new Date(c.d(y.p));return(dx.getMonth()-dy.getMonth()||dx.getFullYear()-dy.getFullYear()||dx-dy)*so.d}
+return(c.k(x.p,x.i)-c.k(y.p,y.i))*so.d}
+const kx=c.k(x.p,x.i),ky=c.k(y.p,y.i);return(typeof kx==="string"?kx.localeCompare(ky,"id"):kx-ky)*so.d})}
+return a}
+const rekapList=()=>fview("r",S.posters.map((p,i)=>({p,i})));
+const galList=ps=>fview("g",ps.map(p=>({p,i:S.posters.indexOf(p)})));
+const fon=(sc,k)=>S[sc+"f"][k]||(S[sc+"s"]&&S[sc+"s"].k===k)?"on":"";
+const fi=(sc,k)=>{const s=S[sc+"s"];return s&&s.k===k?(s.d>0?"▲":"▼"):"▾"};
+function fvals(k){const c=CD[k],m=new Map();S.posters.forEach((p,i)=>{const v=c.v(p,i);if(!m.has(v))m.set(v,c.t==="d"?(c.d(p)?MK(c.d(p)):1e9):c.k(p,i))});
+return[...m.entries()].sort((a,b)=>typeof a[1]==="string"?a[1].localeCompare(b[1],"id"):a[1]-b[1]).map(x=>x[0])}
+function fmHTML(sc,k){const c=CD[k],F=S[sc+"f"],so=S[sc+"s"],vs=fvals(k),on=F[k]||vs,
+sk=(m,d,l)=>`<button type="button" class="fm-s ${so&&so.k===k&&so.m===m&&so.d===d?"on":""}" data-fm="sort" data-m="${m}" data-d="${d}">${l}</button>`,
+sorts=c.t==="s"?sk("",1,"Urutkan A → Z")+sk("",-1,"Urutkan Z → A"):c.t==="d"?sk("",1,"Terlama → Terbaru")+sk("",-1,"Terbaru → Terlama")+sk("mon",1,"Urutkan menurut bulan (Jan → Des)")+sk("mon",-1,"Urutkan menurut bulan (Des → Jan)"):sk("",1,"Urutkan terkecil → terbesar")+sk("",-1,"Urutkan terbesar → terkecil");
+return`<div class="fm-t">${esc(c.l)}</div>${sorts}<button type="button" class="fm-s" data-fm="clear">Hapus filter &amp; urutan kolom ini</button><input class="fm-q" placeholder="Cari…" aria-label="Cari nilai"><label class="fm-i"><input type="checkbox" data-fm="all" ${on.length===vs.length?"checked":""}> (Pilih semua)</label><div class="fm-l">${vs.map(v=>`<label class="fm-i"><input type="checkbox" data-fm="v" value="${esc(v)}" ${on.includes(v)?"checked":""}> ${esc(v)}</label>`).join("")}</div><button type="button" class="btn s" data-fm="close">Selesai</button>`}
+function fmClose(){const m=$("#fmenu");if(m)m.style.display="none";S.fm=null}
+function fmOpen(sc,k,btn){let m=$("#fmenu");if(!m){m=document.createElement("div");m.id="fmenu";document.body.appendChild(m)}
+S.fm={sc,k};m.innerHTML=fmHTML(sc,k);m.style.display="block";const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";m.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-h-8))+"px"}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-fm-open]");
+if(o){const[sc,k]=o.dataset.fmOpen.split(":");if(S.fm&&S.fm.sc===sc&&S.fm.k===k)fmClose();else fmOpen(sc,k,o);return}
+const fc=e.target.closest("[data-fclear]");if(fc){const sc=fc.dataset.fclear;S[sc+"f"]={};S[sc+"s"]=null;fmClose();render();return}
+const f=e.target.closest("#fmenu [data-fm]");
+if(f&&S.fm){const a=f.dataset.fm,{sc,k}=S.fm;
+if(a==="close"){fmClose();return}
+if(a==="sort")S[sc+"s"]={k,m:f.dataset.m,d:+f.dataset.d};else if(a==="clear"){delete S[sc+"f"][k];if(S[sc+"s"]&&S[sc+"s"].k===k)S[sc+"s"]=null}else return;
+render();const b=document.querySelector(`[data-fm-open="${sc}:${k}"]`);if(b)fmOpen(sc,k,b);else fmClose();return}
+if(!e.target.closest("#fmenu"))fmClose()});
+document.addEventListener("change",e=>{const t=e.target;if(!S.fm||!t.closest||!t.closest("#fmenu"))return;const{sc,k}=S.fm,vs=fvals(k),F=S[sc+"f"];
+if(t.dataset.fm==="all"){if(t.checked)delete F[k];else F[k]=[];$("#fmenu").querySelectorAll('[data-fm="v"]').forEach(c=>c.checked=t.checked)}
+else if(t.dataset.fm==="v"){const cur=F[k]||[...vs];F[k]=t.checked?[...new Set([...cur,t.value])]:cur.filter(x=>x!==t.value);if(F[k].length===vs.length)delete F[k];$("#fmenu").querySelector('[data-fm="all"]').checked=!F[k]}
+else return;render()});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("fm-q")){const q=e.target.value.toLowerCase();$("#fmenu").querySelectorAll(".fm-l .fm-i").forEach(l=>l.style.display=l.textContent.toLowerCase().includes(q)?"":"none")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fmClose()});
+addEventListener("resize",fmClose);
+addEventListener("scroll",e=>{if(S.fm&&!(e.target.nodeType===1&&e.target.closest("#fmenu")))fmClose()},true);
+function gal(ps,t){const L=galList(ps),n=Object.keys(S.gf).length+(S.gs?1:0);
+const bar=`<div class="fbar">${Object.keys(GL).map(k=>`<button type="button" class="chip ${fon("g",k)}" data-fm-open="g:${k}">${GL[k]} ${fi("g",k)}</button>`).join("")}${n?`<button type="button" class="chip" data-fclear="g">Hapus semua filter</button>`:""}<small>${L.length} dari ${ps.length} poster</small></div>`;
+return bar+(L.length?`<div class="grid">${L.map(({p})=>`<button class="card" data-act="open" data-id="${p.id}"><img src="${p.image}" alt=""><div class="m"><b>${esc(p.name)}</b><span class="badge b-${p.status}">${st(p.status)}</span>${p.status==="maqbul"?`<div class="chk"><small>${p.printed?"Print ✓":'<span class="tabung">Tabungan</span>'} ${p.posted?"Tempel ✓":""} ${p.archived?"Arsip ✓":""}</small></div>`:""}</div></button>`).join("")}</div>`:empty(ps.length?"Tidak ada poster yang cocok dengan filter.":t))}
+/* ---------- Tampilkan / sembunyikan password ---------- */
+const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a19.8 19.8 0 0 1-3.17 4.19M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg>';
+function pwEnh(){document.querySelectorAll("input[type=password]:not([data-pw])").forEach(i=>{i.dataset.pw=1;const w=document.createElement("span");w.className="pw";i.parentNode.insertBefore(w,i);w.appendChild(i);
+const b=document.createElement("button");b.type="button";b.className="eye";b.setAttribute("aria-label","Tampilkan password");b.setAttribute("aria-pressed","false");b.innerHTML=EYE;w.appendChild(b)})}
+new MutationObserver(pwEnh).observe(document.body,{childList:true,subtree:true});pwEnh();
+document.addEventListener("click",e=>{const b=e.target.closest(".eye");if(!b)return;const i=b.parentNode.querySelector("input"),show=i.type==="password";i.type=show?"text":"password";b.innerHTML=show?EYEOFF:EYE;b.setAttribute("aria-pressed",show);b.setAttribute("aria-label",show?"Sembunyikan password":"Tampilkan password")});
 function panel(){const r=S.me.role,u=r==="ustadz";
 if(S.me.must)S.tab="akun";
 if(u&&["galeri","saran","set"].includes(S.tab))S.tab="perlu";if(!u&&["perlu","sudah"].includes(S.tab))S.tab="galeri";
@@ -207,14 +291,15 @@ tabs=u?[["perlu","Perlu Ditinjau"+(np?` (${np})`:"")],["sudah","Sudah Ditinjau"]
 let v="";if(S.tab==="galeri")v=gal(S.posters,"Belum ada poster. Mulai dari tab Unggah poster.");
 if(S.tab==="perlu")v=gal(S.posters.filter(p=>p.status==="pending"),"Semua poster sudah ditinjau.");
 if(S.tab==="sudah")v=gal(S.posters.filter(p=>p.status!=="pending"),"Belum ada poster yang ditinjau.");
-if(S.tab==="rekap")v=rekap();if(S.tab==="unggah")v=`<div class="box"><label>Pilih file poster (boleh banyak). Nama poster diisi otomatis dari nama file dan bisa diubah.</label><input type="file" accept="image/*" multiple data-up></div>`;
+if(S.tab==="rekap")v=rekap();if(S.tab==="unggah")v=`<div class="box"><h3>Unggah poster</h3><div class="note"><b>Format poster: usahakan ukuran A4 tegak (portrait).</b><ul><li>Ukuran A4: 21 × 29,7 cm, perbandingan sisi 1 : 1,414.</li><li>Resolusi disarankan minimal 1240 × 1754 piksel agar tetap tajam saat dicetak. File yang lebih besar otomatis dikecilkan (sisi terpanjang 2400 piksel) supaya cepat diunggah.</li><li>Format file: JPG atau PNG.</li><li>Poster berukuran lain tetap bisa diunggah, tetapi saat dicetak ke A4 bisa terpotong atau muncul ruang kosong.</li></ul></div><label>Pilih file poster (boleh banyak). Nama poster diisi otomatis dari nama file dan bisa diubah.</label><input type="file" accept="image/*" multiple data-up></div>`;
 if(S.tab==="saran")v=saranList();if(S.tab==="set")v=settings();if(S.tab==="akun")v=akunV();
 if(S.me.must)tabs=[["akun","Akun saya"]];
 return`<div class="row"><h2 style="flex:1">Panel ${esc(ROLE[r])}</h2><span>${esc(S.me.u)}</span></div>${S.me.must?`<div class="box" style="border-color:var(--red)"><b>Ganti password dulu.</b> Password Anda masih password bawaan (12345678). Isi form <i>Ganti password saya</i> di bawah; setelah itu panel terbuka.</div>`:""}<div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${v}`}
-function rekap(){const pr=can.chk(S.me.role),c=pr?"":"disabled",n=S.sel.length,cs=pr?10:9;
-return`${pr?`<div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 10px;align-items:center"><label style="margin:0">Kertas</label><select id="pap"><option ${S.pap==="A4"?"selected":""}>A4</option><option ${S.pap==="A3"?"selected":""}>A3</option></select><label style="margin:0">Tampilan</label><select id="fit"><option value="full" ${S.fit==="full"?"selected":""}>Full halaman, tanpa margin</option><option value="fit" ${S.fit==="fit"?"selected":""}>Utuh, dengan margin</option></select><button class="btn s" data-act="prsel">Cetak poster terpilih (${n})</button><button class="btn o s" data-act="prtab">Cetak tabel rekap</button><button class="btn o s" data-act="selnew">Pilih yang diterima &amp; belum diprint</button><button class="btn o s" data-act="selall">Pilih semua</button><button class="btn o s" data-act="selnone">Kosongkan pilihan</button></div>`:""}<div class="tw"><table><thead><tr>${pr?"<th>Pilih</th>":""}<th>No</th><th>Edisi Poster</th><th>Posternya</th><th>Nama Poster</th><th>Kumpulan Komentar</th><th>Status dari Ustadz</th><th>Ceklis di Print</th><th>Ceklis Ditempel</th><th>Ceklis di Arsipkan</th></tr></thead><tbody>
-${S.posters.map((p,i,_,ok=p.status==="maqbul")=>`<tr class="${ok?"":"nok"}">${pr?`<td><input type="checkbox" data-sel="${p.id}" ${S.sel.includes(p.id)?"checked":""} ${ok?"":"disabled"} aria-label="Pilih ${esc(p.name)}"></td>`:""}<td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt="" data-act="open" data-id="${p.id}"></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td><span class="badge b-${p.status}">${st(p.status)}</span></td>
-${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"checked":""} ${ok?c:"disabled"} ${ok?"":'title="Hanya poster مقبول yang bisa diceklis"'} data-chk="${k}" data-id="${p.id}" aria-label="${k}">${k==="printed"&&ok&&!p.printed?'<div class="tabung">tabungan</div>':""}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${cs}">Belum ada data.</td></tr>`}</tbody></table></div>`}
+function rekap(){const pr=can.chk(S.me.role),c=pr?"":"disabled",n=S.sel.length,cs=pr?12:11,L=rekapList(),nf=Object.keys(S.rf).length+(S.rs?1:0);
+return`${pr?`<div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 10px;align-items:center"><label style="margin:0">Kertas</label><select id="pap"><option ${S.pap==="A4"?"selected":""}>A4</option><option ${S.pap==="A3"?"selected":""}>A3</option></select><label style="margin:0">Tampilan</label><select id="fit"><option value="full" ${S.fit==="full"?"selected":""}>Full halaman, tanpa margin</option><option value="fit" ${S.fit==="fit"?"selected":""}>Utuh, dengan margin</option></select><button class="btn s" data-act="prsel">Cetak poster terpilih (${n})</button><button class="btn o s" data-act="prtab">Cetak tabel rekap</button><button class="btn o s" data-act="selnew">Pilih yang diterima &amp; belum diprint</button><button class="btn o s" data-act="selall">Pilih semua</button><button class="btn o s" data-act="selnone">Kosongkan pilihan</button></div>`:""}<div class="fbar"><small>${L.length} dari ${S.posters.length} poster</small>${nf?`<button type="button" class="chip" data-fclear="r">Hapus semua filter</button>`:""}</div><div class="tw rk"><table><thead><tr>${pr?"<th>Pilih</th>":""}${th("no")}${th("edisi")}<th>Posternya</th>${th("name")}${th("kom")}${th("status")}${th("printed")}${th("posted")}${th("archived")}${th("at")}${th("pat")}</tr></thead><tbody>
+${L.map(({p,i},_,__,ok=p.status==="maqbul")=>`<tr class="${ok?"":"nok"}">${pr?`<td><input type="checkbox" data-sel="${p.id}" ${S.sel.includes(p.id)?"checked":""} ${ok?"":"disabled"} aria-label="Pilih ${esc(p.name)}"></td>`:""}<td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt="" data-act="open" data-id="${p.id}"></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td><span class="badge b-${p.status}">${st(p.status)}</span></td>
+${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"checked":""} ${ok?c:"disabled"} ${ok?"":'title="Hanya poster مقبول yang bisa diceklis"'} data-chk="${k}" data-id="${p.id}" aria-label="${k}">${k==="printed"&&ok&&!p.printed?'<div class="tabung">tabungan</div>':""}</td>`).join("")}<td>${fd(p.at)}</td><td>${fd(p.postedAt)}</td></tr>`).join("")||`<tr><td colspan="${cs}">${S.posters.length?"Tidak ada baris yang cocok dengan filter.":"Belum ada data."}</td></tr>`}</tbody></table></div>`}
+function th(k){return`<th><div class="th"><span>${esc(CD[k].l)}</span><button type="button" class="fb ${fon("r",k)}" data-fm-open="r:${k}" aria-label="Filter ${esc(CD[k].l)}">${fi("r",k)}</button></div></th>`}
 function settings(){return`<div class="box"><h3>Logo</h3><p class="lead">Logo institut tampil paling atas; logo lainnya berjajar di bawahnya.</p><div class="lgrid">${Object.keys(LN).map(k=>`<div><b>${esc(LN[k])}</b><img src="${L(k)||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt=""><input type="file" accept="image/*" data-logo="${k}"><button class="btn o s" data-act="rlogo" data-id="${k}">Reset</button></div>`).join("")}</div></div>
 <div class="box"><h3>Kata-kata website</h3><form id="tf">${Object.keys(D).map(k=>`<label>${DL[k]}</label><input name="${k}" value="${esc(S.cfg.texts[k]??D[k])}">`).join("")}<p class="row"><button class="btn">Simpan teks</button><button type="button" class="btn o" data-act="rtext">Reset ke bawaan</button></p></form></div>
 <div class="box"><div class="row"><h3 style="flex:1">Akun</h3></div><p class="lead" style="margin:4px 0 8px">Password tidak tersimpan dalam bentuk terbaca, jadi tidak ada yang bisa melihatnya, termasuk Superadmin. Jika ada yang lupa, Superadmin bisa mereset ke password bawaan <b>12345678</b>; yang bersangkutan wajib menggantinya saat masuk. Setiap orang mengganti password sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="acc"><b class="nm">${esc(u.u)}</b><span class="badge">${esc(ROLE[u.role]||u.role)}</span>${u.must?'<span class="badge b-pending">wajib ganti sandi</span>':""}<button class="btn o s" data-act="eu" data-id="${esc(u.u)}">Edit</button></div>`).join("")}
@@ -300,10 +385,10 @@ const todo=ps.filter(p=>!p.printed);
 if(can.chk(S.me.role)&&todo.length&&confirm(`Tandai ${todo.length} poster ini sebagai SUDAH DIPRINT?`)){for(const p of todo)await mut("check",{id:p.id,field:"printed",value:true})}
 S.sel=[];render()}
 async function printTable(){if(!S.me||!can.chk(S.me.role))return;const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-const rows=S.posters.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt=""></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td>${esc(st(p.status))}</td><td>${p.printed?"✓":""}</td><td>${p.posted?"✓":""}</td><td>${p.archived?"✓":""}</td></tr>`).join("");
+const rows=rekapList().map(({p,i})=>`<tr><td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt=""></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td>${esc(st(p.status))}</td><td>${p.printed?"✓":""}</td><td>${p.posted?"✓":""}</td><td>${p.archived?"✓":""}</td></tr>`).join("");
 await doPrint(`<div class="pt"><h3>Rekap Mading Digital · Institut Al-Bahjah Cirebon</h3><p>Dicetak: ${tgl}</p><table><thead><tr><th>No</th><th>Edisi</th><th>Poster</th><th>Nama Poster</th><th>Komentar</th><th>Status</th><th>Print</th><th>Tempel</th><th>Arsip</th></tr></thead><tbody>${rows||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody></table></div>`)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!["prsel","prtab","selall","selnone","selnew"].includes(a))return;e.stopPropagation();if(!S.me||!can.chk(S.me.role))return;
-if(a==="selall")S.sel=S.posters.filter(p=>p.status==="maqbul").map(p=>p.id);else if(a==="selnone")S.sel=[];else if(a==="selnew")S.sel=S.posters.filter(p=>p.status==="maqbul"&&!p.printed).map(p=>p.id);
+if(a==="selall")S.sel=rekapList().map(x=>x.p).filter(p=>p.status==="maqbul").map(p=>p.id);else if(a==="selnone")S.sel=[];else if(a==="selnew")S.sel=rekapList().map(x=>x.p).filter(p=>p.status==="maqbul"&&!p.printed).map(p=>p.id);
 if(a==="prsel")return printPosters();if(a==="prtab")return printTable();render()},true);
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=S.posters.find(x=>x.id===id);
 if(a==="open")openP(id);else if(a==="close")$("#dlg").close();
