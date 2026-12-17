@@ -176,12 +176,12 @@ main.wide{max-width:none}
 .th span{flex:1;min-width:0;line-height:1.25;word-break:keep-all;overflow-wrap:normal;hyphens:none}
 .th .fb{flex:none;width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:.78rem}
 /* koordinasi tim */
-#chat{position:fixed;left:16px;bottom:16px;z-index:60}
+#chat{position:fixed;right:10px;bottom:48px;z-index:60}
 .cfab{position:relative;display:flex;align-items:center;gap:8px;background:var(--em);color:#fff;border:0;border-radius:99px;padding:11px 18px 11px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;font:inherit;font-weight:500}
 .cfab:hover{background:var(--em2)}
 .cbad{position:absolute;top:-8px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#e53935;color:#fff;font-size:.76rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .cbad[hidden]{display:none}
-.cpan{position:absolute;left:0;bottom:60px;width:min(390px,calc(100vw - 32px));height:min(540px,calc(100vh - 100px));background:#fff;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--iv2)}
+.cpan{position:absolute;right:0;bottom:60px;width:min(390px,calc(100vw - 20px));height:min(540px,calc(100vh - 130px));background:#fff;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--iv2)}
 .cpan[hidden]{display:none}
 .chd{display:flex;align-items:center;gap:6px;padding:14px 14px 8px 16px}
 .chd h3{flex:1;font-family:Figtree,system-ui,sans-serif;font-size:1.12rem;color:#17202a;display:flex;align-items:center;gap:8px;margin:0}
@@ -215,7 +215,7 @@ main.wide{max-width:none}
 .cf{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid #e6e9ed;background:#fff}
 .cf textarea{resize:none;max-height:110px;flex:1;padding:9px 11px;border-radius:12px}
 .csend{border:0;background:var(--em);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-@media(max-width:560px){#chat{left:12px;bottom:12px}.cpan{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;border:0}.cfab span{display:none}.cfab{padding:13px}#chat.open .cfab{display:none}}
+@media(max-width:560px){#chat{right:10px;bottom:46px}.cpan{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;border:0}.cfab span{display:none}.cfab{padding:13px}#chat.open .cfab{display:none}}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
