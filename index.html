@@ -216,6 +216,26 @@ main.wide{max-width:none}
 .cf textarea{resize:none;max-height:110px;flex:1;padding:9px 11px;border-radius:12px}
 .csend{border:0;background:var(--em);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
 @media(max-width:560px){#chat{right:10px;bottom:46px}.cpan{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;border:0}.cfab span{display:none}.cfab{padding:13px}#chat.open .cfab{display:none}}
+
+/* rapikan tampilan HP */
+.acc .at,.acc .ab{display:flex;align-items:center;gap:10px}.acc .at{flex:1;min-width:0}.acc .ab{justify-content:flex-end}
+.row>h2{flex:1 1 auto!important;min-width:0}
+@media(max-width:560px){
+.brand{padding:4px 12px 8px;gap:8px}
+.ttl h1{font-size:1.25rem}.ttl p{font-size:.8rem;line-height:1.35}
+.info{justify-content:flex-start;gap:6px;font-size:.76rem;padding-top:6px}.info i{display:none}
+.pill{padding:3px 10px}.pill.gold{flex-basis:100%;border-radius:14px;text-align:left}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{padding:10px 12px;font-size:.9rem}
+h2{font-size:1.35rem}
+.tabs{gap:6px;margin:12px 0}.tabs button{padding:6px 11px;font-size:.84rem}
+.fbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:4px}.fbar::-webkit-scrollbar{display:none}
+.fbar .chip{flex:none;white-space:nowrap;font-size:.8rem;padding:5px 10px}.fbar small{flex:none;order:-1;font-size:.8rem}
+.sync{font-size:.68rem;padding:3px 8px;bottom:8px;right:8px}
+#chat{bottom:40px}.cfab{padding:11px}
+main{padding-bottom:24px}footer{padding-bottom:90px}
+.acc{flex-direction:column;align-items:stretch;gap:8px}.acc .at{justify-content:space-between}.acc .ab{justify-content:space-between}
+.acc .nm{font-size:1rem}
+}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
@@ -241,8 +261,10 @@ const T=k=>esc(S.cfg.texts[k]??D[k]),L=k=>S.cfg.logos[k]||LG[k],uid=()=>Date.now
 const can={up:r=>["super","ustadz","rekap","kreator"].includes(r),decide:r=>["super","ustadz"].includes(r),chk:r=>["super","rekap"].includes(r),saran:r=>["super","rekap"].includes(r)};
 const st=s=>s==="maqbul"?"مقبول":s==="mardud"?"مردود":"Belum diputuskan";
 function fmt(ts){if(!ts)return["",""];const d=new Date(ts);let m="",h="";try{m=d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}catch{}
-try{h=new Intl.DateTimeFormat("id-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d).replace(/\s*(H|AH)$/,"")}catch{}return[h,m]}
-function badge(ok){$("#sync").textContent=ok?"Terhubung ke Google Drive & Sheets":"Tidak terhubung ke server"}
+h=hij(d);return[h,m]}
+const HM=["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Syaban","Ramadan","Syawal","Zulkaidah","Zulhijah"];
+function hij(d){try{const p=Object.fromEntries(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d).map(x=>[x.type,x.value]));return`${+p.day} ${HM[+p.month-1]} ${String(p.year).replace(/\D/g,"")}`}catch{return""}}
+function badge(ok){const s=innerWidth<561;$("#sync").textContent=ok?(s?"Terhubung":"Terhubung ke Google Drive & Sheets"):(s?"Tidak terhubung":"Tidak terhubung ke server")}
 async function call(action,data={}){if(!API)return{error:"URL backend belum diisi di config.js."};if(!QUIET.has(action))Prog.start(action);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data,token:S.me&&S.me.token})});const j=await r.json();badge(true);
 if(j.error==="auth"&&S.me){S.me=null;localStorage.removeItem("me");alert("Sesi berakhir. Silakan masuk lagi.");render();setTimeout(refresh,0)}return j}catch{badge(false);return{error:"Tidak dapat terhubung ke server."}}finally{if(!QUIET.has(action))Prog.done()}}
 function merge(p){const i=S.posters.findIndex(x=>x.id===p.id);i<0?S.posters.push(p):S.posters[i]=p}
@@ -426,7 +448,7 @@ ${["printed","posted","archived"].map(k=>`<td><input type="checkbox" ${p[k]?"che
 function th(k){return`<th style="min-width:${W[k]||100}px"><div class="th"><span>${esc(CD[k].l)}</span><button type="button" class="fb ${fon("r",k)}" data-fm-open="r:${k}" aria-label="Filter ${esc(CD[k].l)}">${fi("r",k)}</button></div></th>`}
 function settings(){return`<div class="box"><h3>Logo</h3><p class="lead">Logo institut tampil paling atas; logo lainnya berjajar di bawahnya.</p><div class="lgrid">${Object.keys(LN).map(k=>`<div><b>${esc(LN[k])}</b><img src="${L(k)||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt=""><input type="file" accept="image/*" data-logo="${k}"><button class="btn o s" data-act="rlogo" data-id="${k}">Reset</button></div>`).join("")}</div></div>
 <div class="box"><h3>Kata-kata website</h3><form id="tf">${Object.keys(D).map(k=>`<label>${DL[k]}</label><input name="${k}" value="${esc(S.cfg.texts[k]??D[k])}">`).join("")}<p class="row"><button class="btn">Simpan teks</button><button type="button" class="btn o" data-act="rtext">Reset ke bawaan</button></p></form></div>
-<div class="box"><div class="row"><h3 style="flex:1">Akun</h3></div><p class="lead" style="margin:4px 0 8px">Password tidak tersimpan dalam bentuk terbaca, jadi tidak ada yang bisa melihatnya, termasuk Superadmin. Jika ada yang lupa, Superadmin bisa mereset ke password bawaan <b>12345678</b>; yang bersangkutan wajib menggantinya saat masuk. Setiap orang mengganti password sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="acc"><b class="nm">${esc(u.u)}</b><span class="badge">${esc(ROLE[u.role]||u.role)}</span>${u.must?'<span class="badge b-pending">wajib ganti sandi</span>':""}<button class="btn o s" data-act="eu" data-id="${esc(u.u)}">Edit</button></div>`).join("")}
+<div class="box"><div class="row"><h3 style="flex:1">Akun</h3></div><p class="lead" style="margin:4px 0 8px">Password tidak tersimpan dalam bentuk terbaca, jadi tidak ada yang bisa melihatnya, termasuk Superadmin. Jika ada yang lupa, Superadmin bisa mereset ke password bawaan <b>12345678</b>; yang bersangkutan wajib menggantinya saat masuk. Setiap orang mengganti password sendiri lewat tab Akun saya.</p>${S.users.map(u=>`<div class="acc"><div class="at"><b class="nm">${esc(u.u)}</b><span class="badge">${esc(ROLE[u.role]||u.role)}</span></div><div class="ab">${u.must?'<span class="badge b-pending">wajib ganti sandi</span>':"<span></span>"}<button class="btn o s" data-act="eu" data-id="${esc(u.u)}">Edit</button></div></div>`).join("")}
 <form id="uf" class="row" style="margin-top:12px"><input name="u" placeholder="Username baru" required><select name="r">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><button class="btn">Tambah akun</button></form><p class="lead" style="margin:6px 0 0">Akun baru memakai password bawaan <b>12345678</b> dan wajib menggantinya saat masuk pertama.</p></div>`}
 function akunV(){return`<form class="box" id="nf" style="max-width:420px"><h3>Ganti username saya</h3><p class="lead" style="margin:4px 0 0">Username sekarang: <b>${esc(S.me.u)}</b>. Poster yang pernah Anda unggah tetap tercatat atas nama Anda. Setelah username diganti, perangkat lain yang sedang masuk dengan akun ini akan keluar otomatis.</p><label>Username baru (3–30 karakter: huruf, angka, titik, _ atau -)</label><input name="nu" minlength="3" maxlength="30" autocomplete="username" required><label>Password saat ini (untuk konfirmasi)</label><input name="p" type="password" autocomplete="current-password" required><p><button class="btn">Simpan username</button></p></form><form class="box" id="pf" style="max-width:420px"><h3>Ganti password saya</h3><p class="lead" style="margin:4px 0 0">Password Anda tidak tersimpan dalam bentuk terbaca, jadi tidak ada yang bisa melihatnya, termasuk Superadmin. Jangan memakai password yang sama dengan akun lain (email, media sosial, dan sebagainya).</p><label>Password lama</label><input name="o" type="password" autocomplete="current-password" required><label>Password baru (min. 6 karakter)</label><input name="n" type="password" minlength="6" autocomplete="new-password" required><label>Ulangi password baru</label><input name="n2" type="password" minlength="6" autocomplete="new-password" required><p><button class="btn">Simpan password</button></p></form><p class="lead" style="max-width:420px">Masuk Anda hanya berlaku di perangkat dan peramban ini selama 30 hari, tidak terkait akun Google. Perangkat lain harus masuk sendiri dengan username dan password.</p>`}
 function openEdit(n){const u=S.users.find(x=>x.u===n);if(!u)return;const self=u.u===S.me.u;
