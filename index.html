@@ -236,6 +236,12 @@ main{padding-bottom:24px}footer{padding-bottom:90px}
 .acc{flex-direction:column;align-items:stretch;gap:8px}.acc .at{justify-content:space-between}.acc .ab{justify-content:space-between}
 .acc .nm{font-size:1rem}
 }
+
+.who{display:inline-flex;align-items:center;gap:9px;padding:4px 16px 4px 5px;border:1px solid var(--gold);border-radius:99px;background:linear-gradient(135deg,#fffdf6,#f4ead0);box-shadow:0 2px 8px rgba(184,144,58,.28);color:var(--em2);max-width:100%}
+.who b{font-weight:700;letter-spacing:.2px;overflow-wrap:anywhere}
+.who .av{flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--em),var(--em2));color:var(--gold2);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Amiri,serif;font-size:1.15rem;border:2px solid var(--gold);box-shadow:0 0 0 2px #fffdf6}
+.who::after{content:"\2726";color:var(--gold);font-size:.8rem;margin-left:2px}
+@media(max-width:560px){.who{font-size:.9rem}.who .av{width:28px;height:28px;font-size:1rem}}
 </style></head><body>
 <header id="hdr"></header><main id="main"></main><footer id="ftr"></footer>
 <div class="sync" id="sync">Memuat…</div>
@@ -362,7 +368,7 @@ function render(){const k=(location.hash||"#beranda")+"|"+S.tab,w=document.query
 render0();S._rk=k;$("#main").classList.toggle("wide",location.hash==="#panel"&&!!S.me&&S.tab==="rekap");
 if(same){const w2=document.querySelector(".tw.rk");if(w2)w2.scrollLeft=sx;scrollTo(scrollX,sy)}stick();chatUI()}
 /* ---------- Koordinasi Tim (chat khusus tim) ---------- */
-const QUIET=new Set(["chatSync","chatSend","chatArchive"]);
+const QUIET=new Set(["chatSync","chatSend"]);
 const RS={super:"Superadmin",ustadz:"Ustadz",rekap:"Rekap",kreator:"Kreator"};
 S.chat={on:false,open:false,view:null,list:[],msgs:[],total:0,tab:"all",q:"",tm:0,syncing:false,sending:false};
 const IS='width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -377,19 +383,19 @@ const cTime=ts=>{const x=dayDiff(ts);return x<=0?hm(ts):x===1?"Kemarin":new Date
 const cDay=ts=>{const x=dayDiff(ts);return x<=0?"Hari ini":x===1?"Kemarin":new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
 function cItems(){const c=S.chat,q=c.q.trim().toLowerCase(),me=S.me.u;
 let a=[...c.list].sort((x,y)=>(y.u===me)-(x.u===me)||(y.last?y.last.ts:0)-(x.last?x.last.ts:0)||x.u.localeCompare(y.u));
-a=a.filter(x=>c.tab==="arch"?x.archived:c.tab==="unread"?x.unread>0:!x.archived);
+if(c.tab==="unread")a=a.filter(x=>x.unread>0);
 if(q)a=a.filter(x=>(x.u+" "+(RS[x.role]||"")+" "+(x.last?x.last.text:"")).toLowerCase().includes(q));return a}
 function cList(){const a=cItems(),me=S.me.u;
-if(!a.length)return`<li class="ce">${S.chat.tab==="unread"?"Tidak ada pesan yang belum dibaca.":S.chat.tab==="arch"?"Belum ada chat yang diarsipkan.":"Tidak ada hasil."}</li>`;
+if(!a.length)return`<li class="ce">${S.chat.tab==="unread"?"Tidak ada pesan yang belum dibaca.":"Tidak ada hasil."}</li>`;
 return a.map(x=>{const self=x.u===me,l=x.last,pv=l?((l.from===me&&!self?"Anda: ":"")+l.text.replace(/\n/g," ")):(self?"Kirim pesan ke diri sendiri":"Belum ada pesan");
 return`<li><button type="button" class="ci${x.unread?" un":""}" data-c="open" data-u="${esc(x.u)}"><span class="cr"><b>${esc(x.u)}</b>${self?`<i class="ch me">${PIN} Anda</i>`:`<i class="ch">${esc(RS[x.role]||x.role)}</i>`}<time>${l?cTime(l.ts):""}</time></span><span class="cr"><span class="cp">${esc(pv)}</span>${x.unread?`<em class="ub">${x.unread}</em>`:""}</span></button></li>`}).join("")}
 function cMsgs(){const c=S.chat,me=S.me.u;if(!c.msgs.length)return'<p class="ce">Belum ada pesan. Mulai percakapan di bawah.</p>';let day="",h="";
 for(const[ts,from,text,pend]of c.msgs){const dl=cDay(ts);if(dl!==day){day=dl;h+=`<div class="cd"><span>${dl}</span></div>`}
 h+=`<div class="mb ${from===me?"me":"yu"}"><p>${esc(text).replace(/\n/g,"<br>")}</p><time>${hm(ts)}${pend?" …":""}</time></div>`}return h}
 function cShell(){const c=S.chat,me=S.me.u;
-if(!c.view)return`<header class="chd"><h3>Daftar Chat <span class="cn" id="ccount">${cItems().length}</span></h3><button type="button" class="cx" data-c="close" aria-label="Tutup">×</button></header><div class="cs">${SRCH}<input id="cq" placeholder="Cari nama atau isi chat..." value="${esc(c.q)}" autocomplete="off"></div><nav class="ct">${[["all","Semua"],["unread","Belum Dibaca"],["arch","Arsip"]].map(([k,l])=>`<button type="button" data-c="tab" data-t="${k}" class="${c.tab===k?"on":""}">${l}</button>`).join("")}</nav><ul class="cl" id="clist">${cList()}</ul><p class="cpv">Percakapan hanya bisa dibaca oleh pengirim dan penerima.</p>`;
+if(!c.view)return`<div class="chd"><h3>Daftar Chat <span class="cn" id="ccount">${cItems().length}</span></h3><button type="button" class="cx" data-c="close" aria-label="Tutup">×</button></div><div class="cs">${SRCH}<input id="cq" placeholder="Cari nama atau isi chat..." value="${esc(c.q)}" autocomplete="off"></div><div class="ct">${[["all","Semua"],["unread","Belum Dibaca"]].map(([k,l])=>`<button type="button" data-c="tab" data-t="${k}" class="${c.tab===k?"on":""}">${l}</button>`).join("")}</div><ul class="cl" id="clist">${cList()}</ul><p class="cpv">Percakapan hanya bisa dibaca oleh pengirim dan penerima.</p>`;
 const x=c.list.find(z=>z.u===c.view)||{role:"",archived:false},self=c.view===me;
-return`<header class="chd cv"><button type="button" class="cx" data-c="back" aria-label="Kembali">←</button><div class="cwho"><b>${esc(c.view)}${self?" (Anda)":""}</b><small>${self?"Catatan pribadi, hanya Anda yang bisa melihat":esc(RS[x.role]||"")}</small></div><button type="button" class="cx" data-c="arch" title="${x.archived?"Keluarkan dari arsip":"Arsipkan chat"}" aria-label="Arsipkan">${ARC}</button><button type="button" class="cx" data-c="close" aria-label="Tutup">×</button></header><div class="cm" id="cmsgs"></div><form class="cf" id="cform"><textarea id="ctx" rows="1" maxlength="500" placeholder="Tulis pesan..." aria-label="Tulis pesan"></textarea><button class="csend" aria-label="Kirim">${SND}</button></form>`}
+return`<div class="chd cv"><button type="button" class="cx" data-c="back" aria-label="Kembali">←</button><div class="cwho"><b>${esc(c.view)}${self?" (Anda)":""}</b><small>${self?"Catatan pribadi, hanya Anda yang bisa melihat":esc(RS[x.role]||"")}</small></div><button type="button" class="cx" data-c="close" aria-label="Tutup">×</button></div><div class="cm" id="cmsgs"></div><form class="cf" id="cform"><textarea id="ctx" rows="1" maxlength="500" placeholder="Tulis pesan..." aria-label="Tulis pesan"></textarea><button class="csend" aria-label="Kirim">${SND}</button></form>`}
 function chatPaint(){const c=S.chat,root=$("#chat");if(!root)return;const b=root.querySelector(".cbad");b.hidden=!c.total;b.textContent=c.total>99?"99+":c.total;
 document.title=(c.total?`(${c.total}) `:"")+document.title.replace(/^\(\d+\)\s/,"");
 if(root.querySelector(".cpan").hidden)return;
@@ -414,7 +420,7 @@ else if(a==="close"){c.open=false;p.hidden=true;r.classList.remove("open");chatL
 else if(a==="open"){c.view=b.dataset.u;c.msgs=[];chatShell();chatSync()}
 else if(a==="back"){c.view=null;chatShell();chatSync()}
 else if(a==="tab"){c.tab=b.dataset.t;chatShell()}
-else if(a==="arch"){const x=c.list.find(z=>z.u===c.view);call("chatArchive",{with:c.view,on:!(x&&x.archived)}).then(()=>{c.view=null;chatShell();chatSync()})}});
+});
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="cq"){S.chat.q=t.value;$("#clist").innerHTML=cList();$("#ccount").textContent=cItems().length}else if(t.id==="ctx"){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px"}});
 document.addEventListener("keydown",e=>{if(e.target.id==="ctx"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();chatSend()}});
 document.addEventListener("submit",e=>{if(e.target.id==="cform"){e.preventDefault();e.stopImmediatePropagation();chatSend()}},true);
@@ -440,7 +446,7 @@ if(S.tab==="sudah")v=gal(S.posters.filter(p=>p.status!=="pending"),"Belum ada po
 if(S.tab==="rekap")v=rekap();if(S.tab==="unggah")v=`<div class="box"><h3>Unggah poster</h3><div class="note"><b>Format poster: usahakan ukuran A4 tegak (portrait).</b><ul><li>Ukuran A4: 21 × 29,7 cm, perbandingan sisi 1 : 1,414.</li><li>Resolusi disarankan minimal 1240 × 1754 piksel agar tetap tajam saat dicetak. File yang lebih besar otomatis dikecilkan (sisi terpanjang 2400 piksel) supaya cepat diunggah.</li><li>Format file: JPG atau PNG.</li><li>Poster berukuran lain tetap bisa diunggah, tetapi saat dicetak ke A4 bisa terpotong atau muncul ruang kosong.</li></ul></div><label>Pilih file poster (boleh banyak). Nama poster diisi otomatis dari nama file dan bisa diubah.</label><input type="file" accept="image/*" multiple data-up></div>`;
 if(S.tab==="saran")v=saranList();if(S.tab==="set")v=settings();if(S.tab==="akun")v=akunV();
 if(S.me.must)tabs=[["akun","Akun saya"]];
-return`<div class="row"><h2 style="flex:1">Panel ${esc(ROLE[r])}</h2><span>${esc(S.me.u)}</span></div>${S.me.must?`<div class="box" style="border-color:var(--red)"><b>Ganti password dulu.</b> Password Anda masih password bawaan (12345678). Isi form <i>Ganti password saya</i> di bawah; setelah itu panel terbuka.</div>`:""}<div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${v}`}
+return`<div class="row"><h2 style="flex:1">Panel ${esc(ROLE[r])}</h2><span class="who"><i class="av">${esc(S.me.u.slice(0,1).toUpperCase())}</i><b>${esc(S.me.u)}</b></span></div>${S.me.must?`<div class="box" style="border-color:var(--red)"><b>Ganti password dulu.</b> Password Anda masih password bawaan (12345678). Isi form <i>Ganti password saya</i> di bawah; setelah itu panel terbuka.</div>`:""}<div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${v}`}
 function rekap(){const pr=can.chk(S.me.role),c=pr?"":"disabled",n=S.sel.length,cs=pr?13:12,L=rekapList(),nf=Object.keys(S.rf).length+(S.rs?1:0);
 return`${pr?`<div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 10px;align-items:center"><label style="margin:0">Kertas</label><select id="pap"><option ${S.pap==="A4"?"selected":""}>A4</option><option ${S.pap==="A3"?"selected":""}>A3</option></select><label style="margin:0">Tampilan</label><select id="fit"><option value="full" ${S.fit==="full"?"selected":""}>Full halaman, tanpa margin</option><option value="fit" ${S.fit==="fit"?"selected":""}>Utuh, dengan margin</option></select><button class="btn s" data-act="prsel">Cetak poster terpilih (${n})</button><button class="btn o s" data-act="prtab">Cetak tabel rekap</button><button class="btn o s" data-act="selnew">Pilih yang diterima &amp; belum diprint</button><button class="btn o s" data-act="selall">Pilih semua</button><button class="btn o s" data-act="selnone">Kosongkan pilihan</button></div>`:""}<div class="fbar"><small>${L.length} dari ${S.posters.length} poster</small>${nf?`<button type="button" class="chip" data-fclear="r">Hapus semua filter</button>`:""}</div><div class="tw rk"><table><thead><tr>${pr?'<th style="min-width:56px">Pilih</th>':""}${th("no")}${th("edisi")}<th style="min-width:86px">Posternya</th>${th("name")}${th("kom")}${th("status")}${th("printed")}${th("posted")}${th("archived")}${th("at")}${th("pat")}${th("arc")}</tr></thead><tbody>
 ${L.map(({p,i},_,__,ok=p.status==="maqbul")=>`<tr class="${ok?"":"nok"}">${pr?`<td><input type="checkbox" data-sel="${p.id}" ${S.sel.includes(p.id)?"checked":""} ${ok?"":"disabled"} aria-label="Pilih ${esc(p.name)}"></td>`:""}<td>${i+1}</td><td>${esc(p.edisi||"—")}</td><td><img src="${p.image}" alt="" data-act="open" data-id="${p.id}"></td><td>${esc(p.name)}</td><td>${p.comments.length}</td><td><span class="badge b-${p.status}">${st(p.status)}</span></td>
